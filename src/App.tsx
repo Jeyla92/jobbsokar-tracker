@@ -1,35 +1,43 @@
-import { useState } from 'react';
-import { useAppDispatch } from './app/hooks';
-import { Button } from './components/ui/Button';
-import { Select } from './components/ui/Select';
-import { TextField } from './components/ui/TextField';
-import { added } from './features/applications/applicationsSlice';
+import { NavLink, Route, Routes } from 'react-router';
+import { EmptyState } from './components/ui/EmptyState';
 import { Overview } from './features/applications/Overview';
-import { STATUSES, STATUS_LABEL, type Status } from './types';
-import { todayISO } from './utils/date';
+import styles from './App.module.scss';
+
+function NotFound() {
+  return (
+    <EmptyState title="Sidan finns inte" text="Adressen leder ingenstans.">
+      <NavLink to="/">Till mina ansökningar</NavLink>
+    </EmptyState>
+  );
+}
 
 export default function App() {
-  const dispatch = useAppDispatch();
-  const [company, setCompany] = useState('');
-  const [status, setStatus] = useState<Status>('applied');
-
-  function addApplication() {
-    if (company.trim() === '') return;
-    dispatch(added({ company, role: 'Frontendutvecklare', location: 'Linköping', appliedOn: todayISO(), status }));
-    setCompany('');
-  }
-
   return (
-    <main style={{ padding: 24, display: 'grid', gap: 32, maxWidth: 1120, margin: '0 auto' }}>
-      <section style={{ display: 'grid', gap: 12, maxWidth: 420 }}>
-        <TextField id="company" label="Företag" value={company} onChange={setCompany} />
-        <Select id="status" label="Status" value={status} onChange={setStatus} options={STATUSES.map((s) => ({ value: s, label: STATUS_LABEL[s] }))} />
-        <div>
-          <Button variant="primary" onClick={addApplication}>Lägg till</Button>
-        </div>
-      </section>
+    <>
+      <a href="#main" className={styles.skip}>Hoppa till innehållet</a>
 
-      <Overview />
-    </main>
+      <header className={styles.header}>
+        <div className={styles.headerInner}>
+          <span className={styles.brand}>Jobbsökar-tracker</span>
+          <nav aria-label="Huvudmeny">
+            
+            <NavLink to="/" end className={styles.navButton}>
+              Mina ansökningar
+            </NavLink>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main" className={styles.main}>
+        
+        <Routes>
+          <Route path="/" element={<Overview />} />
+          
+          <Route path="/ny" element={<p>Här kommer formuläret.</p>} />
+          
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+    </>
   );
 }

@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
+import { useAppNavigate } from '../../app/navigation';
 import { Button } from '../../components/ui/Button';
 import { EmptyState } from '../../components/ui/EmptyState';
+import { usePageHeading } from '../../hooks/usePageHeading';
 import type { Status } from '../../types';
 import { todayISO } from '../../utils/date';
 import { ApplicationList } from './ApplicationList';
@@ -13,8 +15,10 @@ import { TodoList } from './TodoList';
 import styles from './applications.module.scss';
 
 export function Overview() {
-  const dispatch = useAppDispatch();
-  const items = useAppSelector(selectApplications);
+  const navigate = useAppNavigate(); 
+  const heading = usePageHeading<HTMLHeadingElement>(); 
+  const dispatch = useAppDispatch(); 
+  const items = useAppSelector(selectApplications); 
 
   const [status, setStatus] = useState<Status | 'all'>('all');
   const [query, setQuery] = useState('');
@@ -25,7 +29,8 @@ export function Overview() {
   return (
     <div className={styles.page}>
       <div className={styles.pageHeader}>
-        <h1>Mina ansökningar</h1>
+        <h1 ref={heading} tabIndex={-1}>Mina ansökningar</h1>
+        <Button variant="primary" onClick={() => navigate({ name: 'new' })}>Lägg till ansökan</Button>
       </div>
 
       {items.length === 0 ? (
