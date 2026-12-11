@@ -1,25 +1,23 @@
 import { configureStore } from '@reduxjs/toolkit';
 import applicationsReducer from '../features/applications/applicationsSlice';
+import { jobSearchApi } from '../features/jobSearch/jobSearchApi';
 import { loadApplications, saveApplications } from './storage';
 
-// 1. Läs in sparad data när appen startar.
 const persisted = loadApplications();
 
 export const store = configureStore({
   reducer: {
     applications: applicationsReducer,
+    [jobSearchApi.reducerPath]: jobSearchApi.reducer,
   },
-  // Finns sparad data används den som startvärde. Annars används initialState.
   preloadedState: persisted ? { applications: persisted } : undefined,
+  middleware: (getDefault) => getDefault().concat(jobSearchApi.middleware),
 });
 
-// 2. Spara varje gång ansökningarna ändras.
-// store.subscribe körs efter varje meddelande som storen tar emot.
 let last = store.getState().applications;
 store.subscribe(() => {
   const current = store.getState().applications;
   if (current !== last) {
-    // Spara bara när ansökningarna faktiskt ändrats.
     last = current;
     saveApplications(current);
   }
