@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f5f2, #121316);
+  --surface: light-dark(#ffffff, #1b1d22);
+  --ink: light-dark(#16181d, #eceef2);
+  --muted: light-dark(#5b606b, #a4a9b4);
+  --line: light-dark(#dcdad4, #30333b);
+  --accent: light-dark(#3341c9, #8c97ff);
+  --accent-ink: light-dark(#ffffff, #10132e);
+  --danger: light-dark(#b42318, #ff8a80);
+  --warning-bg: light-dark(#fff4d6, #3a2f12);
+  --warning-ink: light-dark(#7a4b00, #ffd27a);
+
+  --status-saved: light-dark(#e8e7e3, #2c2e34);
+  --status-started: light-dark(#ffe9b3, #4a3a12);
+  --status-applied: light-dark(#dfe3ff, #262c5c);
+  --status-interview: light-dark(#ecdcff, #3d2760);
+  --status-offer: light-dark(#d6f5df, #163d24);
+  --status-rejected: light-dark(#f6dcd9, #4a1f1c);
+
+  --radius: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --focus: 0 0 0 3px light-dark(#ffffff, #121316), 0 0 0 5px var(--accent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+a {
+  color: var(--accent);
+}
+
+// Döljer text visuellt men låter skärmläsare läsa den.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
