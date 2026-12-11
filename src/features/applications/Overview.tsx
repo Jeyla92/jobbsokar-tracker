@@ -1,16 +1,26 @@
+import { useMemo, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { Button } from '../../components/ui/Button';
 import { EmptyState } from '../../components/ui/EmptyState';
+import type { Status } from '../../types';
 import { todayISO } from '../../utils/date';
 import { ApplicationList } from './ApplicationList';
 import { exampleDataLoaded } from './applicationsSlice';
 import { makeExampleData } from './exampleData';
-import { selectApplications } from './selectors';
+import { FilterBar } from './FilterBar';
+import { countByStatus, filterApplications, selectApplications } from './selectors';
+import { TodoList } from './TodoList';
 import styles from './applications.module.scss';
 
 export function Overview() {
   const dispatch = useAppDispatch();
   const items = useAppSelector(selectApplications);
+
+  const [status, setStatus] = useState<Status | 'all'>('all');
+  const [query, setQuery] = useState('');
+
+  const counts = useMemo(() => countByStatus(items), [items]);
+  const visible = useMemo(() => filterApplications(items, status, query), [items, status, query]);
 
   return (
     <div className={styles.page}>
@@ -25,7 +35,29 @@ export function Overview() {
           </Button>
         </EmptyState>
       ) : (
-        <ApplicationList items={items} />
+        <>
+          <TodoList />
+          <section className={styles.section} aria-labelledby="all-heading">
+            <h2 id="all-heading">Alla ansökningar</h2>
+            <FilterBar
+              status={status}
+              query={query}
+              counts={counts}
+              total={items.length}
+              onStatusChange={setStatus}
+              onQueryChange={setQuery}
+            />
+            <p className="visually-hidden" aria-live="polite">{visible.length} ansökningar visas</p>
+
+            {visible.length === 0 ? (
+              <EmptyState title="Inga träffar" text="Inga ansökningar matchar filtret eller sökningen.">
+                <Button onClick={() => { setStatus('all'); setQuery(''); }}>Rensa filter</Button>
+              </EmptyState>
+            ) : (
+              <ApplicationList items={visible} />
+            )}
+          </section>
+        </>
       )}
     </div>
   );
