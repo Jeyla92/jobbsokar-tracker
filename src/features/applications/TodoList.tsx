@@ -1,4 +1,6 @@
 import { useAppSelector } from '../../app/hooks';
+import { useAppNavigate } from '../../app/navigation';
+import { Button } from '../../components/ui/Button';
 import { formatDate, todayISO } from '../../utils/date';
 import { selectTodos, type TodoKind } from './selectors';
 import styles from './applications.module.scss';
@@ -10,6 +12,7 @@ const TAG: Record<TodoKind, string | null> = {
 };
 
 export function TodoList() {
+  const navigate = useAppNavigate();
   const todos = useAppSelector((state) => selectTodos(state, todayISO()));
 
   if (todos.length === 0) return null;
@@ -20,14 +23,19 @@ export function TodoList() {
       <ul className={styles.todos}>
         {todos.map((t) => (
           <li key={t.application.id} className={`${styles.todo} ${styles[t.kind]}`}>
-            <p>
-              {TAG[t.kind] && <span className={styles.tag}>{TAG[t.kind]}</span>}
-              {t.text}
-            </p>
-            <p className={styles.todoMeta}>
-              {t.application.company} · {t.application.role}
-              {t.date && ` · ${formatDate(t.date)}`}
-            </p>
+            <div>
+              <p>
+                {TAG[t.kind] && <span className={styles.tag}>{TAG[t.kind]}</span>}
+                {t.text}
+              </p>
+              <p className={styles.todoMeta}>
+                {t.application.company} · {t.application.role}
+                {t.date && ` · ${formatDate(t.date)}`}
+              </p>
+            </div>
+            <Button variant="ghost" onClick={() => navigate({ name: 'detail', id: t.application.id })}>
+              Öppna<span className="visually-hidden"> {t.application.company}</span>
+            </Button>
           </li>
         ))}
       </ul>
