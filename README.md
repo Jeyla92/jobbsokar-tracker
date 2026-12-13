@@ -2,7 +2,7 @@
 
 En webbapp för att hålla koll på jobbansökningar: var du har sökt, vad nästa steg är och vad som håller på att bli försenat. Du kan också söka lediga jobb i Platsbanken och spara en annons direkt som en ny ansökan.
 
-**Live:** https://DITT-ANVÄNDARNAMN.github.io/jobbsokar-tracker/
+**Live:** https://jeyla92.github.io/jobbsokar-tracker/
 
 <img src="docs/screenshots/oversikt.png" alt="Översikten med Att göra och alla ansökningar" width="700">
 
