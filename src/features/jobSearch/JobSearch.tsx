@@ -31,7 +31,7 @@ export function JobSearch() {
   if (!tooShort) {
     if (isFetching) statusText = 'Söker …';
     else if (isError) statusText = '';
-    else if (total !== undefined) statusText = `${total.toLocaleString('sv-SE')} träffar, visar de ${hits.length} senaste.`;
+    else if (total !== undefined) statusText = `${total.toLocaleString('sv-SE')} träffar, visar de ${hits.length} första.`;
   }
 
   return (

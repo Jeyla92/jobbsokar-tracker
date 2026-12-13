@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent, type MouseEvent } from 'react';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { useAppNavigate } from '../../app/navigation';
 import { Button } from '../../components/ui/Button';
+import { EmptyState } from '../../components/ui/EmptyState';
 import { Select } from '../../components/ui/Select';
 import { TextField } from '../../components/ui/TextField';
 import { usePageHeading } from '../../hooks/usePageHeading';
@@ -12,12 +13,10 @@ import { selectApplicationById } from './selectors';
 import { validateApplication, type FormErrors } from './validation';
 import styles from './applications.module.scss';
 
-
 interface ApplicationFormProps {
   editId?: string;
   prefill?: Partial<ApplicationDraft>;
 }
-
 
 type FormState = Required<Omit<ApplicationDraft, 'source'>> & { source: Source | '' };
 
@@ -51,6 +50,14 @@ export function ApplicationForm({ editId, prefill }: ApplicationFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const summaryRef = useRef<HTMLDivElement>(null);
 
+  if (editId && !existing) {
+    return (
+      <EmptyState title="Ansökan finns inte" text="Den kan ha tagits bort.">
+        <Button onClick={() => navigate({ name: 'overview' })}>Till översikten</Button>
+      </EmptyState>
+    );
+  }
+
   const errors: FormErrors = validateApplication(toDraft(form));
   const shown = (field: keyof ApplicationDraft) => (submitted || touched[field] ? errors[field] : undefined);
 
@@ -69,11 +76,10 @@ export function ApplicationForm({ editId, prefill }: ApplicationFormProps) {
       dispatch(updated({ id: existing.id, changes: draft }));
       navigate({ name: 'detail', id: existing.id });
     } else {
-      dispatch(added(draft)); 
+      dispatch(added(draft));
       navigate({ name: 'overview' });
     }
   }
-
 
   function focusField(e: MouseEvent<HTMLAnchorElement>, field: keyof ApplicationDraft) {
     e.preventDefault();

@@ -4,7 +4,7 @@ export type Source = 'linkedin' | 'careerSite' | 'platsbanken' | 'recruiter' | '
 
 export interface StatusChange {
   status: Status;
-  date: string; // YYYY-MM-DD
+  date: string; 
 }
 
 export interface Application {
@@ -14,16 +14,15 @@ export interface Application {
   location?: string;
   url?: string;
   source?: Source;
-  appliedOn: string; // YYYY-MM-DD
+  appliedOn: string;
   status: Status;
   cvVersion?: string;
   coverLetter?: string;
   nextStep?: string;
-  nextStepDate?: string; // YYYY-MM-DD
+  nextStepDate?: string;
   history: StatusChange[];
 }
 
-/** Det användaren fyller i. id och historik sköts av reducern. */
 export type ApplicationDraft = Omit<Application, 'id' | 'history'>;
 
 export const STATUSES: Status[] = ['saved', 'started', 'applied', 'interview', 'offer', 'rejected'];
